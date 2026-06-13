@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DrillUp - Entrenamiento de Baloncesto</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-button menu-button" id="openMenu" type="button" aria-label="Abrir menú">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <div class="brand-center">
+        <p class="eyebrow">Aprendizaje deportivo</p>
+        <h1>DrillUp</h1>
+      </div>
+      <span class="user-chip">Usuario</span>
+    </header>
+
+    <aside class="sidebar open" id="sidebar" aria-hidden="false">
+      <div class="sidebar-header">
+        <strong>DrillUp</strong>
+        <button class="icon-button close-button" id="closeMenu" type="button" aria-label="Cerrar menú">X</button>
+      </div>
+
+      <nav class="nav-list" aria-label="Navegación principal">
+        <a href="#ejercicios">
+          <span class="nav-icon">&#127936;</span>
+          Ejercicios
+        </a>
+        <a href="#historia">
+          <span class="nav-icon">&#128214;</span>
+          Historia del baloncesto
+        </a>
+        <a href="#senales">
+          <span class="nav-icon">&#128681;</span>
+          Se&ntilde;alizaciones arbitrales
+        </a>
+        <a href="#jugadas">
+          <span class="nav-icon">&#128203;</span>
+          Jugadas
+        </a>
+        <a href="#usuario">
+          <span class="nav-icon">&#128100;</span>
+          Usuario
+        </a>
+      </nav>
+
+      <div class="theme-control">
+        <span>Modo de pantalla</span>
+        <button class="theme-option light-option" id="lightMode" type="button" aria-label="Activar modo claro">
+          <span class="theme-icon">&#9728;&#65039;</span>
+          <span>Claro</span>
+        </button>
+        <button class="theme-option dark-option active" id="darkMode" type="button" aria-label="Activar modo oscuro">
+          <span class="theme-icon">&#127769;</span>
+          <span>Oscuro</span>
+        </button>
+      </div>
+    </aside>
+
+    <button class="page-overlay show" id="overlay" type="button" aria-label="Cerrar menú"></button>
+
+    <main>
+      <section class="intro view active-view" id="homeView">
+        <div>
+          <p class="eyebrow">Sección de ejercicios</p>
+          <h2>Entrena fundamentos de basket y preparación física</h2>
+        </div>
+        <p>
+          Escoge una categoría para ver 5 ejercicios con descripción, nivel y animación del movimiento.
+        </p>
+      </section>
+
+      <section class="exercise-grid view active-view" id="exerciseGrid" aria-label="Categorías de ejercicios">
+        <article class="exercise-card" data-category="dribbling">
+          <div class="card-title">
+            <h3>Dribbling</h3>
+            <span>5 ejercicios</span>
+          </div>
+          <div class="animation-stage">
+            <div class="stickman dribble">
+              <span class="head"></span>
+              <span class="torso"></span>
+              <span class="arm arm-left"></span>
+              <span class="arm arm-right"></span>
+              <span class="leg leg-left"></span>
+              <span class="leg leg-right"></span>
+              <span class="ball"></span>
+            </div>
+          </div>
+          <button type="button">Ver ejercicios</button>
+        </article>
+
+        <article class="exercise-card" data-category="tiro">
+          <div class="card-title">
+            <h3>Tiro</h3>
+            <span>5 ejercicios</span>
+          </div>
+          <div class="animation-stage">
+            <div class="stickman shot">
+              <span class="head"></span>
+              <span class="torso"></span>
+              <span class="arm arm-left"></span>
+              <span class="arm arm-right"></span>
+              <span class="leg leg-left"></span>
+              <span class="leg leg-right"></span>
+              <span class="ball"></span>
+            </div>
+          </div>
+          <button type="button">Ver ejercicios</button>
+        </article>
+
+        <article class="exercise-card" data-category="pases">
+          <div class="card-title">
+            <h3>Pases</h3>
+            <span>5 ejercicios</span>
+          </div>
+          <div class="animation-stage double-stage">
+            <div class="stickman passes left-player">
+              <span class="head"></span>
+              <span class="torso"></span>
+              <span class="arm arm-left"></span>
+              <span class="arm arm-right"></span>
+              <span class="leg leg-left"></span>
+              <span class="leg leg-right"></span>
+              <span class="ball"></span>
+            </div>
+            <div class="stickman receiver">
+              <span class="head"></span>
+              <span class="torso"></span>
+              <span class="arm arm-left"></span>
+              <span class="arm arm-right"></span>
+              <span class="leg leg-left"></span>
+              <span class="leg leg-right"></span>
+            </div>
+          </div>
+          <button type="button">Ver ejercicios</button>
+        </article>
+
+        <article class="exercise-card" data-category="pliometria">
+          <div class="card-title">
+            <h3>Pliometría</h3>
+            <span>5 ejercicios</span>
+          </div>
+          <div class="animation-stage">
+            <div class="box"></div>
+            <div class="stickman plyo">
+              <span class="head"></span>
+              <span class="torso"></span>
+              <span class="arm arm-left"></span>
+              <span class="arm arm-right"></span>
+              <span class="leg leg-left"></span>
+              <span class="leg leg-right"></span>
+            </div>
+          </div>
+          <button type="button">Ver ejercicios</button>
+        </article>
+
+        <article class="exercise-card" data-category="velocidad">
+          <div class="card-title">
+            <h3>Velocidad</h3>
+            <span>5 ejercicios</span>
+          </div>
+          <div class="animation-stage">
+            <div class="speed-line"></div>
+            <div class="stickman speed">
+              <span class="head"></span>
+              <span class="torso"></span>
+              <span class="arm arm-left"></span>
+              <span class="arm arm-right"></span>
+              <span class="leg leg-left"></span>
+              <span class="leg leg-right"></span>
+            </div>
+          </div>
+          <button type="button">Ver ejercicios</button>
+        </article>
+
+        <article class="exercise-card" data-category="core">
+          <div class="card-title">
+            <h3>Core</h3>
+            <span>5 ejercicios</span>
+          </div>
+          <div class="animation-stage">
+            <div class="floor-line"></div>
+            <div class="stickman core">
+              <span class="head"></span>
+              <span class="torso"></span>
+              <span class="arm arm-left"></span>
+              <span class="arm arm-right"></span>
+              <span class="leg leg-left"></span>
+              <span class="leg leg-right"></span>
+            </div>
+          </div>
+          <button type="button">Ver ejercicios</button>
+        </article>
+
+        <article class="exercise-card" data-category="movilidad">
+          <div class="card-title">
+            <h3>Movilidad</h3>
+            <span>5 ejercicios</span>
+          </div>
+          <div class="animation-stage">
+            <div class="stickman mobility">
+              <span class="head"></span>
+              <span class="torso"></span>
+              <span class="arm arm-left"></span>
+              <span class="arm arm-right"></span>
+              <span class="leg leg-left"></span>
+              <span class="leg leg-right"></span>
+            </div>
+          </div>
+          <button type="button">Ver ejercicios</button>
+        </article>
+      </section>
+
+      <section class="category-view view" id="categoryView" aria-live="polite">
+        <button class="back-link" id="backToHome" type="button">&larr; Atrás</button>
+        <div class="section-heading">
+          <p class="eyebrow">Rutina seleccionada</p>
+          <h2 id="categoryTitle">Dribbling</h2>
+          <p id="categoryDescription">Aquí se muestran los ejercicios disponibles de la sección que seleccionaste.</p>
+        </div>
+        <div class="routine-grid" id="routineGrid"></div>
+        <button class="primary-action" id="firstRoutineButton" type="button">Comenzar rutina</button>
+      </section>
+
+      <section class="detail-view view" id="detailView" aria-live="polite">
+        <div class="detail-top">
+          <button class="back-link" id="backToCategory" type="button">&larr; Atrás</button>
+        </div>
+
+        <div class="detail-layout">
+          <div class="detail-animation">
+            <p class="eyebrow" id="detailCategory">Dribbling</p>
+            <h2 id="detailTitle">Driblar con la mano izquierda</h2>
+            <div class="animation-stage large-stage" id="detailAnimation"></div>
+          </div>
+
+          <aside class="detail-copy">
+            <div class="help-panel" id="helpPanel">
+              <h3>¿Para qué funciona?</h3>
+              <p id="helpText"></p>
+            </div>
+            <h3>Descripción</h3>
+            <p id="detailDescription"></p>
+            <div class="detail-meta">
+              <span id="detailLevel">Nivel básico</span>
+              <div class="timer-control">
+                <span id="detailTime">45 segundos</span>
+                <button id="timerButton" type="button">Iniciar</button>
+                <strong id="timerDisplay">00:45</strong>
+              </div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="detail-controls">
+          <button class="secondary-action" id="previousExercise" type="button">&larr; Anterior</button>
+          <button class="primary-action" id="nextExercise" type="button">Siguiente &rarr;</button>
+        </div>
+      </section>
+
+      <section class="content-view view" id="contentView" aria-live="polite">
+        <div id="historyContent" class="history-content">
+          <section class="history-hero">
+            <div class="history-copy">
+              <p class="eyebrow">Historia del baloncesto</p>
+              <h2>Origen, evolución y legado del basket</h2>
+              <p>
+                El baloncesto nació en 1891 como una solución creativa para entrenar bajo techo durante el invierno. Con el tiempo, pasó de jugarse con cestas de durazno y un balón de fútbol a convertirse en uno de los deportes más practicados del mundo.
+              </p>
+            </div>
+
+            <figure class="creator-card">
+              <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4a/Dr._James_Naismith.jpg/500px-Dr._James_Naismith.jpg" alt="James Naismith sosteniendo un balón y una cesta">
+              <figcaption>
+                <strong>James Naismith</strong>
+                <span>Creador del baloncesto en 1891.</span>
+              </figcaption>
+            </figure>
+          </section>
+
+          <section class="history-grid" aria-label="Resumen histórico">
+            <article>
+              <span class="history-icon">&#127936;</span>
+              <h3>¿Dónde nació?</h3>
+              <p>En Springfield, Massachusetts, Estados Unidos, dentro de la escuela de formación de la YMCA.</p>
+            </article>
+            <article>
+              <span class="history-icon">&#128161;</span>
+              <h3>¿Por qué se creó?</h3>
+              <p>Para mantener activos a los estudiantes durante el invierno, evitando juegos demasiado bruscos o peligrosos.</p>
+            </article>
+            <article>
+              <span class="history-icon">&#128220;</span>
+              <h3>Primeras reglas</h3>
+              <p>Naismith escribió 13 reglas básicas. Al principio no existía el dribbling como se conoce hoy.</p>
+            </article>
+          </section>
+
+          <section class="timeline" aria-label="Línea de tiempo del baloncesto">
+            <h3>Evolución del baloncesto</h3>
+            <div class="timeline-list">
+              <article>
+                <span>1891</span>
+                <p>James Naismith crea el baloncesto usando una pelota y dos cestas de durazno.</p>
+              </article>
+              <article>
+                <span>1892</span>
+                <p>El juego empieza a difundirse y se publican sus primeras reglas.</p>
+              </article>
+              <article>
+                <span>1936</span>
+                <p>El baloncesto se convierte en deporte olímpico oficial en los Juegos de Berlín.</p>
+              </article>
+              <article>
+                <span>Actualidad</span>
+                <p>Es un deporte global, con ligas profesionales, torneos internacionales y millones de practicantes.</p>
+              </article>
+            </div>
+          </section>
+
+          <section class="legacy-section">
+            <div>
+              <p class="eyebrow">Legado</p>
+              <h3>Referentes que marcaron el baloncesto</h3>
+              <p>
+                Después de su creación, el baloncesto creció gracias a entrenadores, ligas, selecciones y jugadores que llevaron el deporte a un nivel mundial.
+              </p>
+            </div>
+
+            <div class="legacy-grid" aria-label="Referentes del baloncesto">
+              <article>
+                <strong>James Naismith</strong>
+                <span>Creador del baloncesto y autor de sus primeras reglas.</span>
+              </article>
+              <article>
+                <strong>Michael Jordan</strong>
+                <span>Ícono mundial por su impacto deportivo y cultural.</span>
+              </article>
+              <article>
+                <strong>NBA y FIBA</strong>
+                <span>Organizaciones que ayudaron a expandir el juego profesional e internacional.</span>
+              </article>
+            </div>
+
+            <details class="sources-box">
+              <summary>Fuentes consultadas</summary>
+              <a href="https://en.wikipedia.org/wiki/James_Naismith" target="_blank" rel="noreferrer">Biografía de James Naismith</a>
+              <a href="https://en.wikipedia.org/wiki/Basketball" target="_blank" rel="noreferrer">Historia general del baloncesto</a>
+            </details>
+          </section>
+        </div>
+
+        <div id="placeholderContent" class="section-heading" hidden>
+          <p class="eyebrow">Apartado</p>
+          <h2 id="contentTitle">Historia del baloncesto</h2>
+          <p id="contentDescription">Esta sección se diseñará en la siguiente parte del proyecto.</p>
+        </div>
+
+        <div id="refereeContent" class="referee-content" hidden>
+          <section class="referee-hero">
+            <div>
+              <p class="eyebrow">Señalizaciones arbitrales</p>
+              <h2>Aprende a interpretar las señales del árbitro</h2>
+              <p>
+                Esta sección reúne las señales más usadas durante un partido. Están organizadas por categorías para que puedas estudiar qué significa cada gesto y en qué momento se utiliza.
+              </p>
+            </div>
+
+            <aside class="signal-preview" id="signalPreview">
+              <div class="signal-figure signal-score-one" id="previewFigure">
+                <span class="ref-head"></span>
+                <span class="ref-body"></span>
+                <span class="ref-arm left"></span>
+                <span class="ref-arm right"></span>
+              </div>
+              <p class="eyebrow" id="previewGroup">Señales de puntuación</p>
+              <h3 id="previewTitle">Un punto</h3>
+              <p id="previewText">El árbitro levanta un dedo para indicar que la acción vale un punto.</p>
+            </aside>
+          </section>
+
+          <section class="signal-group">
+            <div class="signal-group-heading">
+              <h3>Señales de puntuación</h3>
+            </div>
+            <div class="signals-grid">
+              <button class="signal-card active" type="button" data-group="Señales de puntuación" data-title="Un punto" data-figure="signal-score-one" data-description="El árbitro levanta un dedo para indicar que la acción vale un punto.">
+                <span class="mini-signal signal-score-one"></span>
+                <strong>Un punto</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Señales de puntuación" data-title="Dos puntos" data-figure="signal-score-two" data-description="El árbitro levanta dos dedos para señalar una canasta de dos puntos.">
+                <span class="mini-signal signal-score-two"></span>
+                <strong>Dos puntos</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Señales de puntuación" data-title="Intento de tres puntos" data-figure="signal-three-attempt" data-description="El árbitro levanta tres dedos para indicar que el lanzamiento se intenta desde la zona de tres puntos.">
+                <span class="mini-signal signal-three-attempt"></span>
+                <strong>Intento de tres puntos</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Señales de puntuación" data-title="Tres puntos convertidos" data-figure="signal-three-made" data-description="El árbitro levanta ambos brazos con tres dedos para confirmar una canasta de tres puntos.">
+                <span class="mini-signal signal-three-made"></span>
+                <strong>Tres puntos convertidos</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Señales de puntuación" data-title="Anulación de canasta" data-figure="signal-cancel" data-description="El árbitro cruza o mueve los brazos para indicar que la canasta no es válida.">
+                <span class="mini-signal signal-cancel"></span>
+                <strong>Anulación de canasta</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="signal-group">
+            <div class="signal-group-heading">
+              <h3>Señales de control del reloj</h3>
+            </div>
+            <div class="signals-grid">
+              <button class="signal-card" type="button" data-group="Control del reloj" data-title="Detener el reloj" data-figure="signal-stop-clock" data-description="Se levanta una mano abierta para detener el reloj de juego.">
+                <span class="mini-signal signal-stop-clock"></span>
+                <strong>Detener el reloj</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Control del reloj" data-title="Detener por falta" data-figure="signal-foul-stop" data-description="Se levanta el puño para detener el reloj porque se ha sancionado una falta.">
+                <span class="mini-signal signal-foul-stop"></span>
+                <strong>Detener por falta</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Control del reloj" data-title="Reanudar el reloj" data-figure="signal-start-clock" data-description="El árbitro mueve el brazo para indicar que el reloj debe reanudarse.">
+                <span class="mini-signal signal-start-clock"></span>
+                <strong>Reanudar el reloj</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Control del reloj" data-title="Iniciar período" data-figure="signal-start-game" data-description="Señal para iniciar o reiniciar el juego después de una interrupción.">
+                <span class="mini-signal signal-start-game"></span>
+                <strong>Iniciar período</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="signal-group">
+            <div class="signal-group-heading">
+              <h3>Señales administrativas</h3>
+            </div>
+            <div class="signals-grid">
+              <button class="signal-card" type="button" data-group="Señales administrativas" data-title="Sustitución" data-figure="signal-substitution" data-description="El árbitro autoriza el cambio de un jugador por otro.">
+                <span class="mini-signal signal-substitution"></span>
+                <strong>Sustitución</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Señales administrativas" data-title="Tiempo muerto" data-figure="signal-timeout" data-description="Se forma una T con las manos para conceder un tiempo muerto.">
+                <span class="mini-signal signal-timeout"></span>
+                <strong>Tiempo muerto</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Señales administrativas" data-title="Comunicación del árbitro" data-figure="signal-communicate" data-description="Señal usada para comunicar la decisión a la mesa de control.">
+                <span class="mini-signal signal-communicate"></span>
+                <strong>Comunicación del árbitro</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Señales administrativas" data-title="Dirección del juego" data-figure="signal-direction" data-description="El árbitro señala hacia dónde debe continuar la posesión o el saque.">
+                <span class="mini-signal signal-direction"></span>
+                <strong>Dirección del juego</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="signal-group">
+            <div class="signal-group-heading">
+              <h3>Violaciones</h3>
+            </div>
+            <div class="signals-grid">
+              <button class="signal-card" type="button" data-group="Violaciones" data-title="Pasos" data-figure="signal-traveling" data-description="Se giran los antebrazos para indicar que el jugador avanzó ilegalmente con el balón.">
+                <span class="mini-signal signal-traveling"></span>
+                <strong>Pasos</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Violaciones" data-title="Dobles" data-figure="signal-double-dribble" data-description="Se indica cuando el jugador vuelve a botar después de haber detenido el drible.">
+                <span class="mini-signal signal-double-dribble"></span>
+                <strong>Dobles</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Violaciones" data-title="Regate ilegal" data-figure="signal-illegal-dribble" data-description="Señal para indicar una conducción o control ilegal del balón durante el drible.">
+                <span class="mini-signal signal-illegal-dribble"></span>
+                <strong>Regate ilegal</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Violaciones" data-title="Balón retenido" data-figure="signal-held-ball" data-description="Se usa cuando dos jugadores rivales tienen control simultáneo del balón.">
+                <span class="mini-signal signal-held-ball"></span>
+                <strong>Balón retenido</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Violaciones" data-title="Salto entre dos" data-figure="signal-jump-ball" data-description="Indica una situación de salto entre dos o posesión alterna, según el reglamento aplicado.">
+                <span class="mini-signal signal-jump-ball"></span>
+                <strong>Salto entre dos</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Violaciones" data-title="Pie intencional" data-figure="signal-foot" data-description="Señal para indicar que el balón fue tocado intencionalmente con el pie o la pierna.">
+                <span class="mini-signal signal-foot"></span>
+                <strong>Pie intencional</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Violaciones" data-title="Regreso a campo defensivo" data-figure="signal-backcourt" data-description="Indica que el equipo con control del balón volvió ilegalmente a su campo defensivo.">
+                <span class="mini-signal signal-backcourt"></span>
+                <strong>Regreso a campo defensivo</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Violaciones" data-title="Tres segundos" data-figure="signal-three-seconds" data-description="Señal para indicar permanencia ilegal en la zona restringida durante tres segundos.">
+                <span class="mini-signal signal-three-seconds"></span>
+                <strong>Tres segundos</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Violaciones" data-title="Cinco segundos" data-figure="signal-five-seconds" data-description="Indica que un jugador excedió el tiempo permitido para ejecutar una acción determinada.">
+                <span class="mini-signal signal-five-seconds"></span>
+                <strong>Cinco segundos</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="signal-group">
+            <div class="signal-group-heading">
+              <h3>Faltas personales</h3>
+            </div>
+            <div class="signals-grid">
+              <button class="signal-card" type="button" data-group="Faltas personales" data-title="Carga" data-figure="signal-charge" data-description="Señal para indicar contacto ilegal del jugador ofensivo contra un defensor establecido.">
+                <span class="mini-signal signal-charge"></span>
+                <strong>Carga</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas personales" data-title="Bloqueo" data-figure="signal-blocking" data-description="Se sanciona cuando un jugador impide ilegalmente el desplazamiento de un oponente.">
+                <span class="mini-signal signal-blocking"></span>
+                <strong>Bloqueo</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas personales" data-title="Contacto con mano" data-figure="signal-hand-check" data-description="Indica contacto ilegal con la mano sobre el cuerpo del adversario.">
+                <span class="mini-signal signal-hand-check"></span>
+                <strong>Contacto con mano</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas personales" data-title="Uso ilegal de manos" data-figure="signal-illegal-hands" data-description="Se usa cuando el jugador utiliza las manos de forma ilegal para frenar o controlar al rival.">
+                <span class="mini-signal signal-illegal-hands"></span>
+                <strong>Uso ilegal de manos</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas personales" data-title="Empujar" data-figure="signal-push" data-description="Señal para indicar que un jugador empujó ilegalmente a un adversario.">
+                <span class="mini-signal signal-push"></span>
+                <strong>Empujar</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas personales" data-title="Sujetar" data-figure="signal-hold" data-description="Indica que un jugador sujetó o retuvo ilegalmente a un oponente.">
+                <span class="mini-signal signal-hold"></span>
+                <strong>Sujetar</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas personales" data-title="Pantalla ilegal" data-figure="signal-screen" data-description="Se sanciona cuando una pantalla se realiza con movimiento o contacto indebido.">
+                <span class="mini-signal signal-screen"></span>
+                <strong>Pantalla ilegal</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas personales" data-title="Uso excesivo de los codos" data-figure="signal-elbows" data-description="Indica movimiento peligroso o ilegal con los codos.">
+                <span class="mini-signal signal-elbows"></span>
+                <strong>Uso excesivo de los codos</strong>
+              </button>
+            </div>
+          </section>
+
+          <section class="signal-group">
+            <div class="signal-group-heading">
+              <h3>Faltas especiales y tiros libres</h3>
+            </div>
+            <div class="signals-grid">
+              <button class="signal-card" type="button" data-group="Faltas especiales" data-title="Falta técnica" data-figure="signal-technical" data-description="Señal para sancionar conducta antideportiva o infracciones administrativas del equipo.">
+                <span class="mini-signal signal-technical"></span>
+                <strong>Falta técnica</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas especiales" data-title="Falta antideportiva" data-figure="signal-unsportsmanlike" data-description="Indica una falta con contacto excesivo o que no busca jugar limpiamente el balón.">
+                <span class="mini-signal signal-unsportsmanlike"></span>
+                <strong>Falta antideportiva</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas especiales" data-title="Falta descalificante" data-figure="signal-disqualifying" data-description="Se usa para expulsar a un participante por una acción grave.">
+                <span class="mini-signal signal-disqualifying"></span>
+                <strong>Falta descalificante</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Faltas especiales" data-title="Doble falta" data-figure="signal-double-foul" data-description="Indica que dos oponentes cometieron falta entre sí aproximadamente al mismo tiempo.">
+                <span class="mini-signal signal-double-foul"></span>
+                <strong>Doble falta</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Tiros libres" data-title="Un tiro libre" data-figure="signal-free-throw-one" data-description="Se indica que el jugador lanzará un tiro libre.">
+                <span class="mini-signal signal-free-throw-one"></span>
+                <strong>Un tiro libre</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Tiros libres" data-title="Dos tiros libres" data-figure="signal-free-throw-two" data-description="Se indica que el jugador lanzará dos tiros libres.">
+                <span class="mini-signal signal-free-throw-two"></span>
+                <strong>Dos tiros libres</strong>
+              </button>
+              <button class="signal-card" type="button" data-group="Tiros libres" data-title="Tres tiros libres" data-figure="signal-free-throw-three" data-description="Se indica que el jugador lanzará tres tiros libres.">
+                <span class="mini-signal signal-free-throw-three"></span>
+                <strong>Tres tiros libres</strong>
+              </button>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
